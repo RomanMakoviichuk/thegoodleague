@@ -529,10 +529,11 @@ body:not(.overlay-header) main { padding-top: var(--header-h); }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion-forced) *, html:not(.motion-forced) *::before, html:not(.motion-forced) *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .hero__slide img { transform: none !important; }
-  .marquee__track { flex-wrap: wrap; width: auto; }
-  .marquee__group[aria-hidden="true"] { display: none; }
+  /* only when the animation layer is off (?motion=off, or the libraries failed to load) */
+  html:not(.gsap-on) *, html:not(.gsap-on) *::before, html:not(.gsap-on) *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html:not(.gsap-on) .hero__slide img { transform: none !important; }
+  html:not(.gsap-on) .marquee__track { flex-wrap: wrap; width: auto; }
+  html:not(.gsap-on) .marquee__group[aria-hidden="true"] { display: none; }
 }
 
 /* ---------- Print ---------- */
@@ -669,86 +670,66 @@ body:not(.overlay-header) main { padding-top: var(--header-h); }
 }
 /* Home: no logo in the header, the giant "THE GOOD LEAGUE" hero is the brand (Lawrence, 19 Dec 21:07).
    visibility (not display) so the nav keeps its position on the right. */
-.home .site-header .logo { visibility: hidden; }
+.site-header .logo { visibility: hidden; }   /* no logo in the header on any page (20 Dec) */
 .heart-btn svg { color: var(--green); }
 .heart-btn[aria-pressed="true"] svg { color: var(--black); }
-/* ==========================================================================
-   Motion layer (assets/js/motion.js). Scoped to html.motion, which motion.js sets unless the visitor prefers reduced motion (or ?motion=on forces it).
-   ========================================================================== */
-
-  /* curtain: intro + page transitions */
-  .motion .curtain { position: fixed; inset: 0; z-index: 500; background: var(--black); pointer-events: none;
-    transform: translateY(100%); display: flex; align-items: center; justify-content: center; }
-  .motion .curtain::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--green); }
-  .motion .curtain.is-cover { transform: none; transition: none; }
-  .motion .curtain.is-entering { transform: none; transition: transform .52s cubic-bezier(.7, 0, .3, 1); pointer-events: all; }
-  .motion .curtain.is-leaving { transform: translateY(-100%); transition: transform .9s cubic-bezier(.7, 0, .3, 1) .05s; }
-  .motion .curtain.is-leaving::before { top: auto; bottom: 0; }
-  .curtain__word { display: none; color: var(--ivory); font: italic 800 clamp(48px, 9vw, 160px)/.86 var(--serif);
-    text-transform: uppercase; letter-spacing: -0.03em; text-align: center; }
-  .motion .curtain.is-intro .curtain__word { display: block; }
-  .curtain__word > span { display: block; overflow: hidden; padding: .04em .08em; }
-  .curtain__word > span > span { display: block; transform: translateY(110%); animation: curtain-word .9s var(--ease) forwards; }
-  .curtain__word > span + span > span { animation-delay: .12s; color: var(--green); }
-  @keyframes curtain-word { to { transform: none; } }
-  .motion .curtain.is-leaving .curtain__word { opacity: 0; transform: translateY(-40px); transition: opacity .4s, transform .6s var(--ease); }
-
-  /* hero waits for the curtain before it plays */
-  .motion body:not(.is-ready) [data-animate-title] .hero__line-inner,
-  .motion body:not(.is-ready) .hero__title,
-  .motion body:not(.is-ready) .hero__aside { animation-play-state: paused; }
-  .motion .hero__content { transform: translateY(calc(var(--hero-p, 0) * -90px)); opacity: calc(1 - var(--hero-p, 0) * 1.3); will-change: transform; }
-
-  /* headings: words rise out of a mask */
-  .motion .tx .tx-w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .08em .1em 0; margin: -.06em -.08em -.1em 0; }
-  .motion .tx .tx-i { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: 0 100%;
-    transition: transform 1.15s cubic-bezier(.16, 1, .3, 1); }
-  .motion .tx.in .tx-i { transform: none; }
-
-  /* images: clip-path wipe up with a slow counter-zoom */
-  /* the frame stays unclipped (IntersectionObserver ignores fully clipped targets); the image inside wipes up */
-  .motion .rv img { transition: clip-path 1.3s cubic-bezier(.7, 0, .2, 1) var(--d, 0s), transform 1.8s var(--ease), opacity .9s var(--slow), filter .9s var(--slow); }
-  .motion .rv:not(.in) img { clip-path: inset(100% 0 0 0); transform: scale(1.22); }
-  .motion .rv.in img { clip-path: inset(0 0 0 0); }
-
-  /* parallax frames */
-  .motion .break img { height: calc(100% + 120px); margin-top: -60px; will-change: translate; }
-  .motion .hero__slide img, .motion .talent-hero__img { will-change: translate; }
-
-  /* footer wordmark slides in with the footer */
-  .motion .footer__word { transform: translateX(calc((1 - var(--fp, 1)) * 14%)); opacity: calc(.15 + var(--fp, 1) * .85); }
-
-  /* marquee leans with scroll speed */
-  .motion .marquee__group { transform: skewX(var(--skew, 0deg)); }
-
-  /* header slides away going down, back going up */
-  .motion .site-header { transition: background .5s var(--slow), color .5s var(--slow), box-shadow .5s var(--slow), transform .55s var(--ease); }
-  .motion .site-header.is-hidden { transform: translateY(-100%); }
-
-  /* scroll progress */
-  .motion .scroll-progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 160; background: var(--green);
-    transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
-
-  /* cursor bubble over talent */
-  .motion .cursor { position: fixed; left: 0; top: 0; z-index: 450; pointer-events: none; width: 96px; height: 96px; margin: -48px 0 0 -48px;
-    border-radius: 50%; background: var(--green); color: var(--black); display: flex; align-items: center; justify-content: center;
-    font: 500 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; scale: 0; transition: scale .45s cubic-bezier(.16, 1, .3, 1); }
-  .motion .cursor.is-on { scale: 1; }
-
-  /* magnetic buttons ease back */
-  .motion .magnetic { transition: translate .5s cubic-bezier(.16, 1, .3, 1); }
-
-  /* card hover: name slides, image breathes */
-  .motion .card__name { transition: background-size .8s var(--ease), transform .6s var(--ease); }
-  .motion .card__link:hover .card__name { transform: translateX(8px); }
-  .motion .heart[aria-pressed="true"] svg { animation: heart-pop .5s cubic-bezier(.16, 1, .3, 1); }
-  @keyframes heart-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
-
-/* forced preview (?motion=on) on reduced-motion machines: also play the hero title */
-.motion-forced [data-animate-title] .hero__line-inner { transform: translateY(105%); opacity: 0; animation: title-in 1.3s var(--ease) forwards; }
-.motion-forced .hero__title { opacity: 0; animation: fade-in 1s .6s var(--slow) forwards; }
-.motion-forced .hero__aside { opacity: 0; animation: fade-in 1s .9s var(--slow) forwards; }
-.motion-forced [data-animate-title] .hero__line:nth-child(2) .hero__line-inner { animation-delay: .18s; }
-
 /* chunky Archivo is much wider than the old serif: keep the footer wordmark inside the page */
 .footer__word { font-size: min(8.9vw, 160px); }
+
+/* ==========================================================================
+   Motion layer (assets/js/motion.js, GSAP + ScrollTrigger + SplitText + Lenis).
+   Everything here applies only once motion.js has added html.gsap-on.
+   ========================================================================== */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* GSAP owns these now: switch off the CSS-only versions so they don't fight */
+.gsap-on [data-reveal], .gsap-on [data-reveal].is-visible { opacity: 1; transform: none; transition: none; }
+.gsap-on [data-animate-title] .hero__line-inner, .gsap-on .hero__title, .gsap-on .hero__aside { animation: none !important; opacity: 1; transform: none; }
+.gsap-on .hero__slide img { transition: none; }
+.gsap-on .marquee__track { animation: none !important; will-change: transform; }
+
+/* split text */
+.gsap-on .tl-mask { padding: .08em .12em .12em 0; margin: -.08em -.12em -.12em 0; }   /* room for italic slant */
+.gsap-on .ch { display: inline-block; will-change: transform; }
+.gsap-on .wd { white-space: nowrap; }   /* never break a word between its letters */
+.gsap-on .footer__word { overflow: hidden; }
+
+/* page transition / preloader */
+.pt { position: fixed; inset: 0; z-index: 600; pointer-events: none; }
+.pt__layer { position: absolute; inset: 0; }   /* start position is set by GSAP (yPercent) */
+.pt__layer--green { background: var(--green); }
+.pt__layer--black { background: var(--black); color: var(--ivory); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.pt__word { font: italic 800 clamp(56px, 11vw, 200px)/.86 var(--serif); text-transform: uppercase; letter-spacing: -0.03em; text-align: center; }
+.pt__word span { display: block; }
+.pt__word span + span { color: var(--green); }
+.pt__count { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(24px, 4vw, 48px); display: flex; align-items: center; gap: 24px; }
+.pt__num { font: italic 800 clamp(28px, 3vw, 48px)/1 var(--serif); font-variant-numeric: tabular-nums; min-width: 3.2ch; }
+.pt__bar { flex: 1; height: 1px; background: rgba(246, 242, 236, .2); }
+.pt__bar i { display: block; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; }
+.pt__word { overflow: hidden; }
+
+/* header slides away on scroll down */
+.gsap-on .site-header { transition: background .5s var(--slow), color .5s var(--slow), box-shadow .5s var(--slow), transform .6s cubic-bezier(.16, 1, .3, 1); }
+.gsap-on .site-header.is-hidden { transform: translateY(-100%); }
+
+.scroll-progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 160; background: var(--green); transform-origin: 0 50%; pointer-events: none; }
+
+/* 3D tilt on cards */
+.gsap-on .grid { perspective: 1200px; }
+.gsap-on .card__media { transform-style: preserve-3d; will-change: transform; }
+
+/* floating photo over the category list */
+.cats-float { position: fixed; left: 0; top: 0; z-index: 90; width: clamp(180px, 18vw, 280px); aspect-ratio: 3 / 4; margin: calc(clamp(180px, 18vw, 280px) * -0.665) 0 0 calc(clamp(180px, 18vw, 280px) * -0.5);
+  pointer-events: none; overflow: hidden; opacity: 0; border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+.cats-float img { width: 100%; height: 100%; object-fit: cover; }
+
+/* rolling nav text */
+.roll { display: inline-block; overflow: hidden; height: 1.2em; line-height: 1.2em; vertical-align: top; }
+.roll span { display: block; transition: transform .55s cubic-bezier(.76, 0, .24, 1); }
+.nav a:hover .roll span, .nav a:focus-visible .roll span { transform: translateY(-100%); }
+
+/* black cover painted before any content, removed by motion.js once the curtain takes over */
+html.pt-cover::after { content: ""; position: fixed; inset: 0; z-index: 599; background: var(--black); }

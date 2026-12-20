@@ -4,7 +4,13 @@
 
   var doc = document.documentElement;
   doc.classList.add("js");
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* The site animates for everyone (client's call, 20 Dec). ?motion=off turns animation off for the session. */
+  var reduceMotion = false;
+  try {
+    if (/[?&]motion=off\b/.test(location.search)) sessionStorage.setItem("tgl-motion", "off");
+    if (/[?&]motion=on\b/.test(location.search)) sessionStorage.removeItem("tgl-motion");
+    reduceMotion = sessionStorage.getItem("tgl-motion") === "off";
+  } catch (e) {}
 
   /* ---------- Header: shadow on scroll ---------- */
   var header = document.querySelector(".site-header");
@@ -248,6 +254,26 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
+  }
+
+  /* ---------- Footer wordmark: always exactly fits the page width ---------- */
+  var wordmark = document.querySelector(".footer__word");
+  window.GLFitWordmark = function () {
+    if (!wordmark) return;
+    wordmark.style.fontSize = "";                       /* start from the CSS size */
+    var box = wordmark.clientWidth;
+    var text = wordmark.scrollWidth;
+    if (text > box && box > 0) {
+      var fs = parseFloat(getComputedStyle(wordmark).fontSize);
+      wordmark.style.fontSize = Math.floor(fs * box / text * 0.98) + "px";
+    }
+  };
+  if (wordmark) {
+    wordmark.style.overflow = "hidden";                 /* so scrollWidth reports the real text width */
+    window.GLFitWordmark();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.GLFitWordmark);
+    var fitTimer = null;
+    window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(window.GLFitWordmark, 120); });
   }
 
   /* ---------- Footer year ---------- */
