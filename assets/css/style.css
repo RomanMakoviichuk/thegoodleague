@@ -748,3 +748,8 @@ html.pt-cover::after { content: ""; position: fixed; inset: 0; z-index: 599; bac
 .index-list--services span { font: 400 17px/1.5 var(--sans); color: #3a3631; }
 @media (min-width: 700px) { .index-list--services li { grid-template-columns: 56px 300px 1fr; } }
 .index-list--services li:nth-child(n+10)::before { content: counter(idx); }
+
+/* Logo 2 (round badge, Lawrence 20 Dec) */
+.footer__brand img { height: 150px; width: 150px; }
+.menu__top .logo img { height: 64px; width: 64px; }
+
