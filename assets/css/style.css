@@ -670,7 +670,7 @@ body:not(.overlay-header) main { padding-top: var(--header-h); }
 }
 /* Home: no logo in the header, the giant "THE GOOD LEAGUE" hero is the brand (Lawrence, 19 Dec 21:07).
    visibility (not display) so the nav keeps its position on the right. */
-.site-header .logo { visibility: hidden; }   /* no logo in the header on any page (20 Dec) */
+/* header logo back on (Lawrence 20 Dec: "add logo top left as well, same size") - see Logo 2 block at the end */
 .heart-btn svg { color: var(--green); }
 .heart-btn[aria-pressed="true"] svg { color: var(--black); }
 /* chunky Archivo is much wider than the old serif: keep the footer wordmark inside the page */
@@ -753,3 +753,15 @@ html.pt-cover::after { content: ""; position: fixed; inset: 0; z-index: 599; bac
 .footer__brand img { height: 150px; width: 150px; }
 .menu__top .logo img { height: 64px; width: 64px; }
 
+
+/* Header logo = round badge, same size as the footer one (150px), hanging below the bar; shrinks once scrolled */
+.site-header .logo { align-self: flex-start; margin-top: 16px; }
+.site-header .logo img { width: 150px; height: 150px; transition: opacity .4s var(--slow), width .5s var(--slow), height .5s var(--slow); }
+.site-header.is-scrolled .logo { margin-top: 14px; }
+.site-header.is-scrolled .logo img { width: 84px; height: 84px; }
+@media (max-width: 899px) {
+  .site-header .logo { margin-top: 8px; }
+  .site-header .logo img { width: 84px; height: 84px; }
+  .site-header.is-scrolled .logo { margin-top: 8px; }
+  .site-header.is-scrolled .logo img { width: 52px; height: 52px; }
+}
