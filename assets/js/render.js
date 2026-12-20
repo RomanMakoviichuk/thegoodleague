@@ -34,7 +34,7 @@
 
   function categoryLabel(c) { return (CATEGORIES[c] || { label: c }).label; }
   function categoryUrl(c) { return (CATEGORIES[c] || { url: "/thegoodleague/talent/" }).url; }
-  function profileUrl(t) { return "/thegoodleague/talent/" + encodeURIComponent(t.slug) + "/thegoodleague/"; }
+  function profileUrl(t) { return "/thegoodleague/talent/" + encodeURIComponent(t.slug) + "/"; }
   function disciplines(t) { return (t.disciplines || []).join(" / "); }
 
   /* Measurement rows (only fields that are filled in). */
@@ -123,7 +123,7 @@
     if (t.disciplines && t.disciplines.length) facts.push(["Discipline", esc(disciplines(t))]);
     if (t.location) facts.push(["Based", esc(t.location)]);
     if (t.tiktok) facts.push(["TikTok", '<a href="https://www.tiktok.com/@' + encodeURIComponent(t.tiktok) + '" target="_blank" rel="noopener">@' + esc(t.tiktok) + "</a>"]);
-    if (t.instagram) facts.push(["Instagram", '<a href="https://www.instagram.com/' + encodeURIComponent(t.instagram) + '/thegoodleague/" target="_blank" rel="noopener">@' + esc(t.instagram) + "</a>"]);
+    if (t.instagram) facts.push(["Instagram", '<a href="https://www.instagram.com/' + encodeURIComponent(t.instagram) + '/" target="_blank" rel="noopener">@' + esc(t.instagram) + "</a>"]);
     var m = measurements(t).map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     return (
       '<section class="talent-hero' + (baked ? " talent-hero--baked" : "") + '">' +

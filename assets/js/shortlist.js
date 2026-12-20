@@ -72,7 +72,7 @@
     if (!slug) return;
     var h1 = document.querySelector(".talent-title h1");
     var img = document.querySelector(".book__item img, .talent-hero__img");
-    var item = { slug: slug, name: h1 ? h1.textContent.trim() : slug, img: img ? img.getAttribute("src") : "", url: "/thegoodleague/talent/" + encodeURIComponent(slug) + "/thegoodleague/" };
+    var item = { slug: slug, name: h1 ? h1.textContent.trim() : slug, img: img ? img.getAttribute("src") : "", url: "/thegoodleague/talent/" + encodeURIComponent(slug) + "/" };
     var b = document.createElement("button");
     b.type = "button";
     b.className = "btn heart-btn";
