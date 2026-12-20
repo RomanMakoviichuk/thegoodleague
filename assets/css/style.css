@@ -733,3 +733,18 @@ html.lenis, html.lenis body { height: auto; }
 
 /* black cover painted before any content, removed by motion.js once the curtain takes over */
 html.pt-cover::after { content: ""; position: fixed; inset: 0; z-index: 599; background: var(--black); }
+
+/* ---------- Google Business details (20 Dec): address, phone, hours, services, map ---------- */
+@media (min-width: 900px) { .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr 1fr; } }
+.footer__address { font-style: normal; color: rgba(246, 242, 236, .85); font: 400 17px/1.45 var(--serif); margin-bottom: 14px; }
+.site-footer .footer__hours { font: 400 13px/1.4 var(--sans); letter-spacing: .04em; color: rgba(246, 242, 236, .6); }
+.contact-details { margin: 36px 0 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-top: 1px solid var(--rule); padding-top: 24px; }
+.contact-details dt { font: 500 10px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.contact-details dd { margin: 0; font: 400 18px/1.45 var(--serif); }
+.contact-details address { font-style: normal; }
+.contact-details a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.contact-map { line-height: 0; background: var(--bone); }
+.contact-map iframe { display: block; filter: grayscale(1) contrast(1.05); }
+.index-list--services span { font: 400 17px/1.5 var(--sans); color: #3a3631; }
+@media (min-width: 700px) { .index-list--services li { grid-template-columns: 56px 300px 1fr; } }
+.index-list--services li:nth-child(n+10)::before { content: counter(idx); }
