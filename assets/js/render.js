@@ -51,6 +51,36 @@
     return rows;
   }
 
+  /* Big measurements table on profile pages (Lawrence 21 Dec: "big and bold and clear").
+     Always shows the five columns; an empty field shows a dash until the numbers are added.
+     data-cm / data-in hold both units, the CM / IN switch swaps them (main.js). */
+  function num(n) { return String(Math.round(n * 10) / 10); }
+  function measureTable(t) {
+    var chestKey = t.chest && !t.bust ? "chest" : "bust";
+    function col(label, cm, inch, sub) {
+      return '<div class="measure__col"><dt>' + label + "</dt>" +
+        '<dd><span class="measure__val" data-cm="' + esc(cm) + '" data-in="' + esc(inch || cm) + '">' + esc(cm) + "</span>" +
+        '<span class="measure__sub" data-cm="' + esc(inch) + '" data-in="' + esc(cm) + '">' + esc(sub != null ? sub : inch) + "</span></dd></div>";
+    }
+    function len(v) { return v ? [num(v) + " CM", inches(v) + "\u2033"] : ["\u2014", ""]; }
+    var h = t.height ? [t.height + " CM", feetInches(t.height)] : ["\u2014", ""];
+    var b = len(t[chestKey]), w = len(t.waist), hp = len(t.hips);
+    var shoeMain = t.shoesEu ? t.shoesEu + " EU" : (t.shoes ? "UK " + t.shoes : "\u2014");
+    var shoeSub = t.shoesEu && t.shoes ? "UK " + t.shoes : "";
+    return '<section class="measure" aria-labelledby="measure-title" data-units="cm">' +
+      '<div class="measure__head"><h2 class="measure__title display" id="measure-title">Measurements</h2>' +
+      '<div class="measure__units" role="group" aria-label="Units">' +
+        '<button type="button" data-unit="cm" aria-pressed="true">CM</button><span aria-hidden="true">/</span>' +
+        '<button type="button" data-unit="in" aria-pressed="false">IN</button></div></div>' +
+      '<dl class="measure__grid">' +
+        col("Height", h[0], h[1]) +
+        col(chestKey === "chest" ? "Chest" : "Bust", b[0], b[1]) +
+        col("Waist", w[0], w[1]) +
+        col("Hips", hp[0], hp[1]) +
+        '<div class="measure__col"><dt>Shoe</dt><dd><span class="measure__val">' + esc(shoeMain) + '</span><span class="measure__sub">' + esc(shoeSub) + "</span></dd></div>" +
+      "</dl></section>";
+  }
+
   function allPhotos(t) {
     return [].concat(t.digitals || [], t.editorial || [], t.gallery || []);
   }
@@ -124,7 +154,6 @@
     if (t.location) facts.push(["Based", esc(t.location)]);
     if (t.tiktok) facts.push(["TikTok", '<a href="https://www.tiktok.com/@' + encodeURIComponent(t.tiktok) + '" target="_blank" rel="noopener">@' + esc(t.tiktok) + "</a>"]);
     if (t.instagram) facts.push(["Instagram", '<a href="https://www.instagram.com/' + encodeURIComponent(t.instagram) + '/" target="_blank" rel="noopener">@' + esc(t.instagram) + "</a>"]);
-    var m = measurements(t).map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("");
     return (
       '<section class="talent-hero' + (baked ? " talent-hero--baked" : "") + '">' +
         (t.header ? '<img class="talent-hero__img" src="' + img(t.header) + '" alt="' + esc(t.name) + ', The Good League" width="' + hd[0] + '" height="' + hd[1] + '" fetchpriority="high">' : "") +
@@ -141,7 +170,10 @@
             '<div class="talent-actions"><a class="btn btn--solid" href="/thegoodleague/contact/?talent=' + encodeURIComponent(t.slug) + '">Enquire about ' + esc(t.name.split(" ")[0]) + '</a><a class="link-line" href="' + categoryUrl(t.category) + '">All ' + esc(categoryLabel(t.category)) + "</a></div>" +
           "</div>" +
         "</div>" +
-        (m ? '<dl class="talent-measure" aria-label="Measurements">' + m + "</dl>" : "") +
+        measureTable(t) +
+        (t.hair || t.eyes ? '<dl class="talent-measure" aria-label="Hair and eyes">' +
+          (t.hair ? "<div><dt>Hair</dt><dd>" + esc(t.hair) + "</dd></div>" : "") +
+          (t.eyes ? "<div><dt>Eyes</dt><dd>" + esc(t.eyes) + "</dd></div>" : "") + "</dl>" : "") +
         (t.experience ? '<p class="talent-intro">' + esc(t.experience) + "</p>" : "") +
         book(t, "digitals", "Digitals", dims) +
         book(t, "editorial", "<em>Editorial</em>", dims) +

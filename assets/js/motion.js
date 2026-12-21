@@ -343,7 +343,7 @@
     });
 
     /* ---------- Profile details ---------- */
-    gsap.utils.toArray(".talent-facts > div, .talent-measure > div, .talent-actions > *").forEach(function (el, i) {
+    gsap.utils.toArray(".talent-facts > div, .talent-measure > div, .measure__col, .talent-actions > *").forEach(function (el, i) {
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: EASE, delay: (i % 6) * 0.06, scrollTrigger: { trigger: el, start: "top 95%", once: true } });
     });
 

@@ -276,6 +276,21 @@
     window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(window.GLFitWordmark, 120); });
   }
 
+  /* ---------- Profile measurements: CM / IN switch (remembered) ---------- */
+  document.querySelectorAll(".measure").forEach(function (box) {
+    function setUnit(u) {
+      box.setAttribute("data-units", u);
+      box.querySelectorAll("[data-unit]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-unit") === u)); });
+      box.querySelectorAll("[data-cm]").forEach(function (el) { el.textContent = el.getAttribute("data-" + u); });
+      try { localStorage.setItem("tgl-units", u); } catch (e) {}
+    }
+    box.querySelectorAll("[data-unit]").forEach(function (b) {
+      b.addEventListener("click", function () { setUnit(b.getAttribute("data-unit")); });
+    });
+    var saved = null; try { saved = localStorage.getItem("tgl-units"); } catch (e) {}
+    if (saved === "in") setUnit("in");
+  });
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

@@ -765,3 +765,25 @@ html.pt-cover::after { content: ""; position: fixed; inset: 0; z-index: 599; bac
   .site-header.is-scrolled .logo { margin-top: 8px; }
   .site-header.is-scrolled .logo img { width: 52px; height: 52px; }
 }
+/* ---------- Profile measurements table (Lawrence 21 Dec: "big and bold and clear") ---------- */
+.measure { margin: clamp(32px, 4vw, 56px) 0 clamp(8px, 2vw, 24px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.measure__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0 18px; border-bottom: 1px solid var(--rule); }
+.measure__title { font-size: clamp(30px, 3.4vw, 54px); margin: 0; }
+.measure__units { display: flex; align-items: baseline; gap: 6px; font: 500 12px/1 var(--sans); letter-spacing: .22em; color: var(--muted); }
+.measure__units button { background: none; border: 0; padding: 6px 2px; cursor: pointer; font: inherit; letter-spacing: inherit; color: var(--muted); }
+.measure__units button[aria-pressed="true"] { color: var(--accent); }
+.measure__grid { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; }
+@media (min-width: 560px) { .measure__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .measure__grid { grid-template-columns: repeat(5, 1fr); } }
+.measure__col { padding: 22px 20px 26px; border-left: 1px solid var(--rule); }
+.measure__col:first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 899px) { .measure__col { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--rule); } }
+.measure__col dt { font: 500 11px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.measure__col dd { margin: 0; }
+.measure__val { display: block; font: italic 800 clamp(28px, 3vw, 46px)/1 var(--serif); text-transform: uppercase; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+.measure__sub { display: block; margin-top: 8px; font: 500 13px/1.2 var(--sans); letter-spacing: .12em; color: var(--muted); min-height: 1.2em; }
+
+/* ---------- About (21 Dec): one font for the copy, starts level with the photo, no stray block on the right ---------- */
+.page-head__row--single { grid-template-columns: 1fr !important; }
+.split--top { align-items: start; }
+.split--top .split__body p { font: 400 17px/1.7 var(--sans); color: #3a3631; max-width: 52ch; margin: 0 0 1.1em; }
