@@ -34,6 +34,8 @@
  *   height        centimetres (number) — feet/inches are worked out automatically
  *   bust / chest, waist, hips   centimetres (numbers)
  *   shoes         UK size as text, e.g. "6" or "9.5"
+ *   shoesEu       EU size as text, e.g. "38.5" (shown big; UK size goes underneath)
+ *   (the Measurements table is always shown; empty fields show a dash)
  *   hair, eyes    text
  *
  * The card on the Talent pages shows "cover", and swaps to the first other
@@ -44,6 +46,7 @@ var GL_TALENT = [
     slug: "brian", name: "Brian", category: "men", featured: true,
     disciplines: ["Model"], location: "London",
     header: "brian/brian-header.jpg", headerHasName: true,
+    height: 187, chest: 96, waist: 78, hips: 94, shoes: "10", shoesEu: "44.5",
     cover: "brian/brian-editorial-1.jpg",
     digitals: [],
     editorial: [
@@ -57,6 +60,7 @@ var GL_TALENT = [
     slug: "elias", name: "Elias", category: "men", featured: true,
     disciplines: ["Model"], location: "London",
     header: "elias/elias-header.jpg", headerHasName: true,
+    height: 185, chest: 92, waist: 74, hips: 91, shoes: "9", shoesEu: "43",
     cover: "elias/elias-digital-1.jpg",
     digitals: [
       "elias/elias-digital-1.jpg", "elias/elias-digital-2.jpg", "elias/elias-digital-3.jpg",
@@ -69,6 +73,7 @@ var GL_TALENT = [
     slug: "gabriel", name: "Gabriel", category: "non-binary", featured: true,
     disciplines: ["Model"], location: "London",
     header: "gabriel/gabriel-header.jpg", headerHasName: true,
+    height: 180, bust: 84, waist: 68, hips: 90, shoes: "8", shoesEu: "42",
     cover: "gabriel/gabriel-editorial-1.jpg",
     digitals: [
       "gabriel/gabriel-digital-1.jpg", "gabriel/gabriel-digital-2.jpg", "gabriel/gabriel-digital-3.jpg",
@@ -84,6 +89,7 @@ var GL_TALENT = [
     slug: "fabi", name: "Fabi", category: "women", featured: true,
     disciplines: ["Model"], location: "London",
     header: "fabi/fabi-header.jpg", headerHasName: true,
+    height: 175, bust: 81, waist: 61, hips: 89, shoes: "6", shoesEu: "39",
     cover: "fabi/fabi-editorial-1.jpg",
     digitals: [
       "fabi/fabi-digital-1.jpg", "fabi/fabi-digital-2.jpg", "fabi/fabi-digital-3.jpg", "fabi/fabi-digital-4.jpg"
@@ -95,6 +101,7 @@ var GL_TALENT = [
     slug: "ginger", name: "Ginger", category: "women", featured: true,
     disciplines: ["Model"], location: "London",
     header: "ginger/ginger-header.jpg", headerHasName: true,
+    height: 177, bust: 82, waist: 62, hips: 90, shoes: "6.5", shoesEu: "40",
     cover: "ginger/ginger-digital-1.jpg",
     digitals: [
       "ginger/ginger-digital-1.jpg", "ginger/ginger-digital-2.jpg", "ginger/ginger-digital-3.jpg",
